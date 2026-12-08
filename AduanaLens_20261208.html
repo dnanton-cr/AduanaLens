@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>AduanaLens · Cotización y demo visual</title>
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f6f9fc;
+      font-family: 'Inter', sans-serif;
+      color: #1e293b;
+      line-height: 1.5;
+      padding: 1rem 0.8rem;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    /* HEADER / BRAND */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-icon {
+      background: #0a4b7a;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 18px -6px rgba(10, 75, 122, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-icon i {
+      font-size: 1.8rem;
+      color: white;
+    }
+
+    .brand-text h1 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0b2b44;
+    }
+
+    .brand-text p {
+      font-size: 0.85rem;
+      color: #4b6584;
+      font-weight: 500;
+    }
+
+    /* LAYOUT DOS COLUMNAS */
+    .two-columns {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 1.8rem;
+      align-items: start;
+    }
+
+    @media (max-width: 950px) {
+      .two-columns {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+    }
+
+    /* TARJETAS GENERALES */
+    .card {
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 12px 30px -8px rgba(0, 20, 40, 0.12);
+      padding: 1.5rem 1.2rem 1.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.3rem;
+      color: #0b2b44;
+      border-bottom: 2px solid #e5eef7;
+      padding-bottom: 0.7rem;
+    }
+
+    .card-title i {
+      color: #0a4b7a;
+      font-size: 1.2rem;
+    }
+
+    /* ----- DEMO VISUAL (IZQUIERDA) ----- */
+    .phone-mock {
+      background: #ffffff;
+      border-radius: 32px;
+      box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.25);
+      padding: 1.2rem 1rem 1.6rem;
+      border: 1px solid #d9e6f2;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    .notch {
+      width: 120px;
+      height: 24px;
+      background: #eef3f9;
+      margin: -0.5rem auto 1rem;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      color: #6b7f96;
+      gap: 4px;
+    }
+
+    .notch i {
+      font-size: 0.5rem;
+    }
+
+    .app-header-mini {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .app-header-mini .logo-mini {
+      font-weight: 700;
+      color: #0a4b7a;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .app-header-mini .logo-mini i {
+      margin-right: 4px;
+      color: #0a4b7a;
+    }
+
+    .user-avatar {
+      background: #e2eaf5;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0a4b7a;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .upload-area {
+      background: #f2f8ff;
+      border: 2px dashed #b8d3eb;
+      border-radius: 18px;
+      padding: 1.2rem 0.5rem;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .upload-area i {
+      font-size: 1.8rem;
+      color: #0a4b7a;
+      opacity: 0.8;
+      margin-bottom: 0.3rem;
+    }
+
+    .upload-area p {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #2c3e50;
+    }
+
+    .upload-area span {
+      font-size: 0.65rem;
+      color: #6b7f96;
+      display: block;
+      margin-top: 4px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 0.6rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .input-group {
+      flex: 1;
+      background: #f8fafd;
+      border-radius: 12px;
+      padding: 0.5rem 0.7rem;
+      border: 1px solid #dee9f2;
+    }
+
+    .input-group label {
+      font-size: 0.55rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: #5b738b;
+      display: block;
+      letter-spacing: 0.3px;
+    }
+
+    .input-group .value {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #0b2b44;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .value i {
+      color: #0a4b7a;
+      font-size: 0.65rem;
+      opacity: 0.7;
+    }
+
+    .suggested-codes {
+      background: #f1f7fe;
+      border-radius: 16px;
+      padding: 0.8rem 0.7rem;
+      margin: 1rem 0 0.8rem;
+    }
+
+    .suggested-codes h4 {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #1e3b5c;
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .code-pill {
+      background: white;
+      border-radius: 30px;
+      padding: 0.4rem 0.7rem;
+      font-size: 0.65rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.45rem;
+      border: 1px solid #cbdae9;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+
+    .code-pill .code-name {
+      font-weight: 600;
+      color: #0a4b7a;
+    }
+
+    .confidence {
+      background: #d4e7fc;
+      border-radius: 30px;
+      padding: 0.15rem 0.5rem;
+      font-size: 0.55rem;
+      font-weight: 600;
+      color: #0a4b7a;
+    }
+
+    .highlight-pill {
+      background: #0a4b7a;
+      color: white;
+      border-color: #0a4b7a;
+    }
+
+    .highlight-pill .code-name {
+      color: white;
+    }
+
+    .highlight-pill .confidence {
+      background: #2a6b9c;
+      color: white;
+    }
+
+    .calc-result {
+      background: #e8f2fc;
+      border-radius: 16px;
+      padding: 0.9rem 1rem;
+      margin-top: 0.7rem;
+    }
+
+    .calc-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      padding: 0.2rem 0;
+      color: #234;
+    }
+
+    .calc-row.total {
+      border-top: 1px solid #b8d0e8;
+      margin-top: 0.4rem;
+      padding-top: 0.5rem;
+      font-weight: 700;
+      color: #0b2b44;
+      font-size: 0.85rem;
+    }
+
+    .legal-note {
+      font-size: 0.55rem;
+      color: #7d8f9f;
+      margin-top: 0.7rem;
+      text-align: center;
+    }
+
+    /* ----- COTIZACIÓN (DERECHA) ----- */
+    .quote-section {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .quote-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .quote-header h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #0b2b44;
+      letter-spacing: -0.01em;
+    }
+
+    .quote-header .badge {
+      background: #0a4b7a;
+      color: white;
+      font-size: 0.65rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 30px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    .quote-meta {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.75rem;
+      color: #4b6584;
+      margin-bottom: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .quote-meta i {
+      margin-right: 4px;
+      color: #0a4b7a;
+      width: 16px;
+    }
+
+    .price-summary {
+      display: flex;
+      justify-content: space-between;
+      background: #e8f2fc;
+      border-radius: 18px;
+      padding: 0.9rem 0.8rem;
+      margin: 1rem 0 0.5rem;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .price-item {
+      text-align: center;
+      flex: 1;
+      min-width: 80px;
+    }
+
+    .price-item .label {
+      font-size: 0.65rem;
+      font-weight: 500;
+      color: #3d5a78;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .price-item .amount {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #0b2b44;
+    }
+
+    .price-item .amount small {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #5e7a9a;
+    }
+
+    .price-item .sub {
+      font-size: 0.6rem;
+      color: #627b98;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 1px solid #e1eaf1;
+      margin: 1rem 0 0.3rem;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.75rem;
+      min-width: 500px;
+    }
+
+    th {
+      background: #f1f7fc;
+      text-align: left;
+      padding: 0.7rem 0.7rem;
+      font-weight: 600;
+      color: #0a4b7a;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      border-bottom: 1px solid #cfdfee;
+    }
+
+    td {
+      padding: 0.6rem 0.7rem;
+      border-bottom: 1px solid #e9f0f6;
+      color: #1e2e42;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .monto-col {
+      font-weight: 600;
+      color: #0b2b44;
+    }
+
+    .small-note {
+      font-size: 0.6rem;
+      color: #627b98;
+      margin-top: 0.3rem;
+    }
+
+    .payment-milestones {
+      display: flex;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      margin-top: 0.8rem;
+    }
+
+    .milestone {
+      background: #f7fafe;
+      border-radius: 14px;
+      padding: 0.7rem 0.8rem;
+      flex: 1;
+      min-width: 110px;
+      border: 1px solid #d7e3ef;
+    }
+
+    .milestone .percent {
+      font-weight: 700;
+      color: #0a4b7a;
+      font-size: 0.95rem;
+    }
+
+    .milestone .desc {
+      font-size: 0.6rem;
+      color: #426280;
+      margin: 2px 0;
+    }
+
+    .milestone .amount-m {
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: #0b2b44;
+    }
+
+    .footer-note {
+      margin-top: 1.3rem;
+      font-size: 0.6rem;
+      color: #7b8ea0;
+      text-align: center;
+      border-top: 1px solid #d9e6f2;
+      padding-top: 0.9rem;
+    }
+
+    .github-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #0b2b44;
+      color: white;
+      font-size: 0.65rem;
+      padding: 0.3rem 0.9rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 500;
+      margin-top: 0.5rem;
+      transition: background 0.2s;
+    }
+
+    .github-link i {
+      font-size: 0.75rem;
+    }
+
+    .divider {
+      height: 1px;
+      background: #d9e6f2;
+      margin: 0.8rem 0;
+    }
+
+    /* Ajustes para pantallas muy pequeñas */
+    @media (max-width: 480px) {
+      body {
+        padding: 0.8rem 0.5rem;
+      }
+      .card {
+        padding: 1.2rem 0.9rem 1.5rem;
+        border-radius: 20px;
+      }
+      .brand-text h1 {
+        font-size: 1.4rem;
+      }
+      .price-item .amount {
+        font-size: 1.1rem;
+      }
+      .milestone {
+        min-width: 90px;
+        padding: 0.5rem;
+      }
+      .quote-header h2 {
+        font-size: 1.3rem;
+      }
+    }
+
+    /* Scroll suave en tablas */
+    .table-wrapper::-webkit-scrollbar {
+      height: 4px;
+    }
+    .table-wrapper::-webkit-scrollbar-thumb {
+      background: #b8cde0;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- MARCA / NOMBRE DE LA APP -->
+  <div class="brand">
+    <div class="brand-icon">
+      <i class="fas fa-camera-retro"></i>
+    </div>
+    <div class="brand-text">
+      <h1>AduanaLens</h1>
+      <p>Clasificación arancelaria por imagen · Costa Rica</p>
+    </div>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL: DEMO + COTIZACIÓN -->
+  <div class="two-columns">
+    <!-- COLUMNA IZQUIERDA: IDEA DE LA APP (MOCKUP) -->
+    <div class="card">
+      <div class="card-title">
+        <i class="fas fa-mobile-alt"></i> Así se verá AduanaLens
+      </div>
+      <!-- Mockup de teléfono -->
+      <div class="phone-mock">
+        <div class="notch"><i class="fas fa-circle"></i> AduanaLens PWA <i class="fas fa-circle"></i></div>
+        <div class="app-header-mini">
+          <div class="logo-mini"><i class="fas fa-camera"></i> AduanaLens</div>
+          <div class="user-avatar">DR</div>
+        </div>
+        <!-- Área de carga de imagen -->
+        <div class="upload-area">
+          <i class="fas fa-cloud-upload-alt"></i>
+          <p>Sube o toma una foto</p>
+          <span>Identificaremos el producto automáticamente</span>
+        </div>
+        <!-- Campos de valor, flete, seguro, origen -->
+        <div class="input-row">
+          <div class="input-group">
+            <label>Valor CIF</label>
+            <div class="value">$1,250 <i class="fas fa-pen"></i></div>
+          </div>
+          <div class="input-group">
+            <label>Origen</label>
+            <div class="value">China <i class="fas fa-chevron-down"></i></div>
+          </div>
+        </div>
+        <!-- Partidas SAC sugeridas -->
+        <div class="suggested-codes">
+          <h4><i class="fas fa-tags"></i> Partidas SAC sugeridas</h4>
+          <div class="code-pill highlight-pill">
+            <span class="code-name">8471.30.00</span>
+            <span class="confidence">94% · Computadoras</span>
+          </div>
+          <div class="code-pill">
+            <span class="code-name">8473.30.00</span>
+            <span class="confidence">82% · Partes</span>
+          </div>
+          <div class="code-pill">
+            <span class="code-name">8517.62.00</span>
+            <span class="confidence">76% · Módems</span>
+          </div>
+        </div>
+        <!-- Resultado del cálculo -->
+        <div class="calc-result">
+          <div class="calc-row"><span>DAI (0%)</span><span>$0.00</span></div>
+          <div class="calc-row"><span>Ley 6946 (1%)</span><span>$12.50</span></div>
+          <div class="calc-row"><span>Selectivo consumo</span><span>$0.00</span></div>
+          <div class="calc-row"><span>IVA (13%)</span><span>$164.13</span></div>
+          <div class="calc-row total"><span>Total a pagar</span><span>$176.63</span></div>
+        </div>
+        <div class="legal-note">
+          <i class="fas fa-info-circle"></i> Estimación informativa. La clasificación final la valida un agente de aduanas.
+        </div>
+      </div>
+      <!-- mini leyenda de funcionalidades -->
+      <div style="display: flex; justify-content: center; gap: 0.8rem; margin-top: 1.3rem; flex-wrap: wrap;">
+        <span style="font-size: 0.65rem; background: #edf4fc; padding: 0.25rem 0.7rem; border-radius: 30px; color: #0a4b7a;"><i class="fas fa-check-circle"></i> IA de visión</span>
+        <span style="font-size: 0.65rem; background: #edf4fc; padding: 0.25rem 0.7rem; border-radius: 30px; color: #0a4b7a;"><i class="fas fa-check-circle"></i> Tablas SAC</span>
+        <span style="font-size: 0.65rem; background: #edf4fc; padding: 0.25rem 0.7rem; border-radius: 30px; color: #0a4b7a;"><i class="fas fa-check-circle"></i> Cálculo en cascada</span>
+        <span style="font-size: 0.65rem; background: #edf4fc; padding: 0.25rem 0.7rem; border-radius: 30px; color: #0a4b7a;"><i class="fas fa-check-circle"></i> PDF e historial</span>
+      </div>
+      <div class="footer-note" style="text-align: center; margin-top: 1rem;">
+        <a href="https://github.com/ejemplo/AdunaLens-demo" class="github-link" target="_blank" rel="noopener"><i class="fab fa-github"></i> Ver demo en GitHub (AduanaLens)</a>
+      </div>
+    </div>
+
+    <!-- COLUMNA DERECHA: COTIZACIÓN -->
+    <div class="card" style="padding-bottom: 1.3rem;">
+      <div class="quote-header">
+        <h2>Cotización · AduanaLens</h2>
+        <span class="badge">USD $11,396 + IVA</span>
+      </div>
+      <div class="quote-meta">
+        <span><i class="fas fa-calendar-alt"></i> 7 dic 2026</span>
+        <span><i class="fas fa-clock"></i> 12 semanas (con traslape)</span>
+        <span><i class="fas fa-user"></i> Daniel</span>
+      </div>
+
+      <!-- Resumen del precio -->
+      <div class="price-summary">
+        <div class="price-item">
+          <div class="label">Subtotal</div>
+          <div class="amount">$11,396 <small>USD</small></div>
+          <div class="sub">sin IVA</div>
+        </div>
+        <div class="price-item">
+          <div class="label">IVA 13%</div>
+          <div class="amount">$1,481.48</div>
+          <div class="sub">impuesto</div>
+        </div>
+        <div class="price-item">
+          <div class="label">Total</div>
+          <div class="amount">$12,877.48</div>
+          <div class="sub">con IVA</div>
+        </div>
+      </div>
+
+      <!-- Tabla de desglose de inversión (fases) -->
+      <div style="margin-top: 1.2rem;">
+        <h4 style="font-size: 0.8rem; font-weight: 600; color: #0a4b7a; margin-bottom: 0.6rem; text-transform: uppercase; letter-spacing: 0.3px;">Desglose por fase</h4>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr><th>Fase</th><th>Entregable</th><th>Horas</th><th>Semanas</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1. Descubrimiento y diseño</td><td>Flujos de usuario, arquitectura y modelo de datos</td><td>24</td><td>1</td></tr>
+              <tr><td>2. Tablas arancelarias</td><td>Carga y normalización del SAC, DAI, Ley 6946, selectivo, IVA y TLC</td><td>40</td><td>2</td></tr>
+              <tr><td>3. Identificación por imagen</td><td>Integración con IA de visión, propuesta de partidas y nivel de confianza</td><td>48</td><td>2</td></tr>
+              <tr><td>4. Motor de cálculo</td><td>Cálculo en cascada, tipo de cambio BCCR, preferencias por TLC</td><td>36</td><td>2</td></tr>
+              <tr><td>5. App web móvil (PWA)</td><td>Captura de foto, formulario, resultado desglosado, historial, PDF</td><td>60</td><td>3</td></tr>
+              <tr><td>6. Backend y administración</td><td>API, autenticación de usuarios, panel para actualizar tablas</td><td>40</td><td>2</td></tr>
+              <tr><td>7. Pruebas y validación</td><td>Prueba con 100 productos reales y ajuste de precisión</td><td>32</td><td>1</td></tr>
+              <tr><td>8. Despliegue y capacitación</td><td>Publicación, documentación y sesión de entrega</td><td>16</td><td>1</td></tr>
+              <tr style="background: #f4fafe; font-weight: 600;"><td>Total</td><td></td><td>296</td><td>14 (12 con traslape)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="small-note"><i class="fas fa-info-circle"></i> Tarifa base: US$35/hora + 10% contingencia. Inversión total: US$11,396 sin IVA.</div>
+      </div>
+
+      <!-- Forma de pago -->
+      <div style="margin-top: 1.3rem;">
+        <h4 style="font-size: 0.8rem; font-weight: 600; color: #0a4b7a; margin-bottom: 0.6rem; text-transform: uppercase; letter-spacing: 0.3px;">Forma de pago (sobre subtotal)</h4>
+        <div class="payment-milestones">
+          <div class="milestone">
+            <div class="percent">40%</div>
+            <div class="desc">Anticipo al aprobar</div>
+            <div class="amount-m">$4,558.40</div>
+          </div>
+          <div class="milestone">
+            <div class="percent">30%</div>
+            <div class="desc">Entrega motor de cálculo (fin fase 4)</div>
+            <div class="amount-m">$3,418.80</div>
+          </div>
+          <div class="milestone">
+            <div class="percent">30%</div>
+            <div class="desc">Entrega final y despliegue</div>
+            <div class="amount-m">$3,418.80</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notas de mantenimiento y supuestos -->
+      <div class="divider"></div>
+      <div style="font-size: 0.65rem; color: #2e4c6b; line-height: 1.6;">
+        <p style="display: flex; gap: 8px; margin-bottom: 0.5rem;"><i class="fas fa-tools" style="color: #0a4b7a; width: 14px;"></i> Mantenimiento bajo demanda: US$35/hora (mínimo 2h). Bolsa prepagada 10h por US$315.</p>
+        <p style="display: flex; gap: 8px; margin-bottom: 0.5rem;"><i class="fas fa-server" style="color: #0a4b7a; width: 14px;"></i> Hosting y API de IA a cargo del cliente (~US$0.01–0.05 por consulta).</p>
+        <p style="display: flex; gap: 8px; margin-bottom: 0.5rem;"><i class="fas fa-file-contract" style="color: #0a4b7a; width: 14px;"></i> Validez de la cotización: 30 días. Clasificación final validada por agente de aduanas.</p>
+        <p style="display: flex; gap: 8px;"><i class="fas fa-ban" style="color: #0a4b7a; width: 14px;"></i> Excluye: DUA, TICA, permisos no arancelarios, apps nativas, soporte 24/7.</p>
+      </div>
+
+      <!-- Nota final con el nombre de la app y GitHub -->
+      <div class="footer-note" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+        <span><i class="fas fa-camera-retro" style="color: #0a4b7a;"></i> AduanaLens · cotización válida por 30 días</span>
+        <a href="https://github.com/ejemplo/AdunaLens-demo" class="github-link" target="_blank" rel="noopener" style="font-size: 0.6rem; padding: 0.25rem 0.7rem;"><i class="fab fa-github"></i> Demo en GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pie de página general -->
+  <div style="text-align: center; margin-top: 1.8rem; font-size: 0.65rem; color: #5e7a9a; border-top: 1px solid #d9e6f2; padding-top: 0.9rem;">
+    <i class="fas fa-shield-alt"></i> AduanaLens — app de cálculo de impuestos aduanales por imagen · Cotización referencia, no incluye IVA en los montos de pago mostrados (excepto total con IVA).
+  </div>
+</div>
+</body>
+</html>
